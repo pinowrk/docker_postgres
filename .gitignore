@@ -1,0 +1,8 @@
+test_data/
+db_data/
+# Dockerfile
+# Dockerfile_postgres
+# docker-compose.yml
+*.pyc
+migrations/
+__pycache__

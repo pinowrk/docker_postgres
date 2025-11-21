@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% load static %}
+    {% block sidebar %}
+        {% include 'sidebar.html' %}
+    {% endblock %}
+    {% block navi %}
+        {% include 'navi.html' %}
+    {% endblock %}
+    {% block contents %}
+    {% if order_form == True %}
+    {% comment %}<!-- Top navigation-->{% endcomment %}
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+        <div class="container-fluid">
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ms-auto mt-2 mt-lg-0">
+                    <li class="nav-item dropdown">
+                        <a 
+                            class="nav-link dropdown-toggle" id="navbarDropdown" 
+                            href="#" role="button" 
+                            data-bs-toggle="dropdown" 
+                            aria-haspopup="true" 
+                            aria-expanded="false"
+                        >
+                            並び替え：
+                            {% if   sort_order == 'price_desc' %}
+                                価格：降順
+                            {% elif sort_order == 'price_asc' %}
+                                価格：昇順
+                            {% elif sort_order == 'year_desc' %}
+                                出版年：降順
+                            {% elif sort_order == 'year_asc' %}
+                                出版年：昇順
+                            {% endif %}
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                            {% if sort_order != 'price_desc' %}<a class="dropdown-item" href="?order=price_desc">　価格：降順</a>{% endif %}
+                            {% if sort_order != 'price_asc'  %}<a class="dropdown-item" href="?order=price_asc" >　価格：昇順</a>{% endif %}
+                            {% if sort_order != 'year_desc'  %}<a class="dropdown-item" href="?order=year_desc" >出版年：降順</a>{% endif %}
+                            {% if sort_order != 'year_asc'   %}<a class="dropdown-item" href="?order=year_asc"  >出版年：昇順</a>{% endif %}
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    {% comment %} <!-- END Top navigation--> {% endcomment %}
+    {% endif %}
+    <div class="list-group list-group-flush">
+        {% if object_list|length == 0 %}
+        <p>検索結果がありません</p>
+        {% else %}
+        {% for book in object_list %}
+        <ul class="list-unstyled border">
+            {% comment %}
+            <li class="float-start">
+                <a 
+                    class="list-group-item list-group-item-action list-group-item-light p-3 border-0" 
+                    href="detail/{{ book.m01_code }}" 
+                >
+                    <img class="img-thumbnail" src="{{ book.m01_sisbn10 }}" />
+                </a>
+            </li>
+            {% endcomment %}
+            <li>
+                <a class="nav-link" href="/detail/{{ book.m01_code }}/" >{{ book.m01_245a }}<br/></a>
+                <p class="list-group-item border-0">
+                {{ book.m01_700a }}{% if book.m01_700a %}　｜　{% endif %} {{ book.m01_260b }}<br />
+                {{ book.m01_year }}{% if book.m01_year %}年出版{% endif %}<br />
+                {{ book.m01_020c }}<br />
+                </p>
+            </li>
+            <li>
+                <a class="nav-link" href="#!">ウィッシュリスト</a>
+            </li>
+        </ul>
+        {% endfor %}
+        {% endif %}
+    </div>
+    {% if is_paginated %}
+        {% include 'pagination.html' %}
+    {% endif %}
+    {% endblock %}

@@ -1,0 +1,6 @@
+Django==3.2.7
+psycopg2-binary==2.9.1
+django-allauth
+django-bootstrap5
+mojimoji
+requests

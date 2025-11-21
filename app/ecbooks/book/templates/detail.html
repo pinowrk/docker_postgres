@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+    {% block sidebar %}
+        {% include 'sidebar.html' %}
+    {% endblock %}
+    {% block navi %}
+        {% include 'navi.html' %}
+    {% endblock %}
+    {% block contents %}
+    <div class="list-group list-group-flush">
+        <ul class="list-unstyled border">
+            <li class="navi-link">
+                <p class="list-group-item border-0">
+                    {{ object.m01_245a }}<br/>
+                    {{ object.m01_245n }}<br/>
+                    {{ object.m01_490a }}<br />
+                    {{ object.m01_700a }}<br />
+                    {{ object.m01_260b }}<br />
+                    {{ object.m01_260c }}<br />
+                    {{ object.m01_020c }}<br />
+                    {{ object.m01_300a }}<br />
+                    {{ object.m01_300c }}<br />
+                    {{ object.m01_500a }}<br />
+                    {{ object.m01_504a }}<br />
+                    {{ object.m01_505a }}<br />
+                    {{ object.m01_505r }}<br />
+                    {{ object.m01_505t }}<br />
+                </p>
+            </li>
+            <li>
+                <a class="nav-link" href="#!">ウィッシュリスト</a>
+            </li>
+        </ul>
+    </div>
+    {% endblock %}

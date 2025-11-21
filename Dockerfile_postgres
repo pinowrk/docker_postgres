@@ -1,0 +1,14 @@
+FROM postgres:15
+
+RUN apt -y update
+RUN apt install -y make
+RUN apt install -y gcc
+RUN apt install -y wget
+RUN apt install -y libicu-dev
+RUN apt install -y postgresql-server-dev-15
+
+WORKDIR /var/lib/postgresql
+
+RUN wget https://github.com/pgbigm/pg_bigm/archive/refs/tags/v1.2-20250903.tar.gz
+RUN tar zxf v1.2-20250903.tar.gz
+RUN cd pg_bigm-1.2-20250903 && make USE_PGXS=1 && make USE_PGXS=1 install
